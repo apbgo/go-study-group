@@ -5,8 +5,13 @@ lint:
 	go vet ./...
 
 # Test
+# chapter9はGo Moduleが独立しているため、./...に含まれず個別に実行している
 test:
 	go test -v -race ./...
+	cd chapter9 && go test -v -race ./...
+
+chapter9_test:
+	cd chapter9 && go test -v -race ./...
 
 chapter6_migrate:
 	mysql -h127.0.0.1 -P 5446 -uroot < chapter6/migraiton.sql
